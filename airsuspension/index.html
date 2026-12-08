@@ -1,1 +1,137 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>AirSuspension · Ян Полонский</title><meta name="description" content="Попробуйте СТОП в симуляции сценария управления пневмоподвеской."><meta property="og:title" content="AirSuspension · Ян Полонский"><meta property="og:description" content="Попробуйте СТОП в симуляции сценария управления пневмоподвеской."><meta property="og:type" content="website"><meta name="theme-color" content="#f6f7f3"><link rel="icon" href="../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"></head><body><a class="skip" href="#content">К содержанию</a><header><nav class="wrap"><a class="brand" href="../"><span class="mon">ЯП</span>Ян Полонский</a><div class="navlinks"><a href="../tengu-lounge/">Tengu Lounge</a><a href="../airsuspension/" aria-current="page">AirSuspension</a></div></nav></header><main id="content" class="wrap"><div class="case-intro"><p class="eyebrow">Автомобильная электроника</p><h1>AirSuspension<span class="period">.</span></h1><p class="lead">Приложение для управления пневмоподвеской Volvo XC60 через Bluetooth и CAN. Попробуйте отменить движение, пока команда ждёт своей очереди.</p></div><section class="demo"><div class="demohead"><h2>Проверка СТОП</h2><span class="meta">Интерактивная симуляция</span></div><div class="rig"><div class="diagram" aria-hidden="true"><div class="shaft"></div><img src="../media/car.webp" alt=""><div class="wheels"><i></i><i></i><i></i><i></i></div><div class="scope">XC60 &nbsp; / &nbsp; СХЕМА ПОДВЕСКИ</div></div><div class="console"><p class="eyebrow">Очередь движения</p><p class="reading" id="state" role="status">Готов к запуску</p><p>Запустите сценарий. Во время пятисекундной паузы нажмите СТОП, чтобы отменить подъём.</p><div class="meter" aria-hidden="true"><b></b></div><ol class="queue"><li>Пауза <span id="wait">5 секунд</span></li><li>Подъём <span id="move">В очереди</span></li></ol><div class="controls"><button id="run" type="button">Запустить</button><button id="stop" type="button" disabled>СТОП</button></div><noscript>Для запуска симуляции включите JavaScript.</noscript></div></div></section><div class="notes"><section><h2>Что исправлено</h2><p>Раньше после нажатия СТОП таймер быстрого действия мог отправить следующую команду движения. Теперь приложение отменяет оставшиеся шаги сценария. Модель выше воспроизводит эту проверку в браузере.</p></section><section><h2>Как проверено</h2><p>Автоматический тест запускает ожидание, нажимает СТОП и проверяет исходящие команды после истечения таймера. На этом участке приложение может отправить нейтральную команду, но не команду движения. Стек приложения — Rust, Bluetooth LE и CAN.</p></section></div><script defer src="demo.js"></script></main><footer class="wrap"><span>Ян Полонский · Портфолио</span><a href="../">Все проекты</a></footer></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>AirSuspension · Ян Полонский</title>
+  <meta name="description" content="Диагностика и калибровка кастомной пневмоподвески Volvo XC60 II. Разбор смены режима по записи с машины.">
+  <meta property="og:title" content="AirSuspension · Ян Полонский">
+  <meta property="og:description" content="Что происходит с четырьмя колёсами Volvo XC60 II после выбора режима «Спорт»? Посмотрите запись с машины.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+<a class="skip" href="#content">К содержанию</a>
+<header><nav class="wrap"><a class="brand" href="../"><span class="mon">ЯП</span>Ян Полонский</a><div class="navlinks"><a href="../tengu-lounge/">Tengu Lounge</a><a href="./" aria-current="page">AirSuspension</a></div></nav></header>
+<main id="content" class="wrap">
+  <section class="air-hero" aria-labelledby="project-title">
+    <div>
+      <p class="eyebrow">Volvo XC60 II · 2022</p>
+      <h1 id="project-title">AirSuspension<span class="period">.</span></h1>
+      <p class="air-lead">Управление и диагностика кастомной пневмоподвески.</p>
+      <p class="text">На Volvo поставили автономную систему «4C» с собственным электронным блоком и отдельной шиной CAN. Телефон служит пультом у машины. На ноутбуке видно, какую высоту запросил блок, как ответил каждый датчик и пошёл ли ток через катушку клапана.</p>
+      <a class="jump" href="#recording">Разобрать запись с машины <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="app-shot">
+      <a href="../media/air-monitor.webp" aria-label="Открыть полноразмерный снимок приложения"><img src="../media/air-monitor.webp" width="2680" height="1736" alt="Окно AirSuspension на Mac. Слева управление, в центре диагностика ЭБУ, справа показания четырёх датчиков на схеме машины."></a>
+      <figcaption>Приложение на macOS · встроенный деморежим. <a href="../media/air-monitor.webp">Увеличить снимок</a></figcaption>
+    </figure>
+  </section>
+
+  <section id="recording" class="case-section" aria-labelledby="recording-title">
+    <p class="eyebrow">Запись с машины · 12 августа 2026</p>
+    <h2 id="recording-title">Что происходит после выбора «Спорт»</h2>
+    <p class="section-lead">Пульт отправил команду по Bluetooth. В CAN видны две величины для каждого колеса — цель блока и текущее показание датчика. Их можно сравнить в один и тот же момент.</p>
+    <div class="trace">
+      <figure class="plot">
+        <h3>Переднее левое колесо</h3>
+        <p class="unit">Высота в отсчётах АЦП</p>
+        <div class="key"><span class="actual">Датчик</span><span class="target">Цель блока</span></div>
+        <img src="../media/air-trace.png" width="1323" height="630" alt="Цель меняется сразу после команды. Показание держится около 625 первые десять секунд, затем снижается примерно до 472 к 28-й секунде.">
+        <figcaption>За первые десять секунд цель успела измениться, а показание почти стояло на месте. Затем блок перешёл через высоту «Комфорт» и вернулся к цели «Спорт».</figcaption>
+      </figure>
+      <fieldset class="samples">
+        <legend>Момент записи</legend>
+        <input type="radio" name="moment" id="t0" checked>
+        <input type="radio" name="moment" id="t1">
+        <input type="radio" name="moment" id="t2">
+        <input type="radio" name="moment" id="t3">
+        <div class="times"><label for="t0">0 с</label><label for="t1">0,2 с</label><label for="t2">16 с</label><label for="t3">28 с</label></div>
+        <div class="snapshots">
+          <section class="moment m0"><h3>Отправлена команда</h3>
+            <table><caption class="sr">Высота через 0 с, отсчёты АЦП</caption><thead><tr><th scope="col">Колесо</th><th scope="col">Цель</th><th scope="col">Датчик</th></tr></thead><tbody>
+              <tr><th scope="row">Переднее левое</th><td>618</td><td>625</td></tr>
+              <tr><th scope="row">Переднее правое</th><td>630</td><td>598</td></tr>
+              <tr><th scope="row">Заднее левое</th><td>603</td><td>546</td></tr>
+              <tr><th scope="row">Заднее правое</th><td>519</td><td>912</td></tr>
+            </tbody></table><p>В момент отправки ещё видна цель режима «Внедорожье».</p></section>
+          <section class="moment m1"><h3>Блок принял новую цель</h3>
+            <table><caption class="sr">Высота через 0,2 с, отсчёты АЦП</caption><thead><tr><th scope="col">Колесо</th><th scope="col">Цель</th><th scope="col">Датчик</th></tr></thead><tbody>
+              <tr><th scope="row">Переднее левое</th><td>389</td><td>625</td></tr>
+              <tr><th scope="row">Переднее правое</th><td>375</td><td>598</td></tr>
+              <tr><th scope="row">Заднее левое</th><td>442</td><td>546</td></tr>
+              <tr><th scope="row">Заднее правое</th><td>317</td><td>912</td></tr>
+            </tbody></table><p>Цели всех четырёх колёс уже сменились. Показания датчиков в этой выборке прежние.</p></section>
+          <section class="moment m2"><h3>Промежуточный «Комфорт»</h3>
+            <table><caption class="sr">Высота через 16 с, отсчёты АЦП</caption><thead><tr><th scope="col">Колесо</th><th scope="col">Цель</th><th scope="col">Датчик</th></tr></thead><tbody>
+              <tr><th scope="row">Переднее левое</th><td>483</td><td>564</td></tr>
+              <tr><th scope="row">Переднее правое</th><td>479</td><td>559</td></tr>
+              <tr><th scope="row">Заднее левое</th><td>513</td><td>538</td></tr>
+              <tr><th scope="row">Заднее правое</th><td>427</td><td>913</td></tr>
+            </tbody></table><p>У переднего левого колеса цель 483. Датчик показывает 564 и на графике продолжает снижаться.</p></section>
+          <section class="moment m3"><h3>Снова цель «Спорт»</h3>
+            <table><caption class="sr">Высота через 28 с, отсчёты АЦП</caption><thead><tr><th scope="col">Колесо</th><th scope="col">Цель</th><th scope="col">Датчик</th></tr></thead><tbody>
+              <tr><th scope="row">Переднее левое</th><td>389</td><td>472</td></tr>
+              <tr><th scope="row">Переднее правое</th><td>375</td><td>440</td></tr>
+              <tr><th scope="row">Заднее левое</th><td>442</td><td>480</td></tr>
+              <tr><th scope="row">Заднее правое</th><td>317</td><td>342</td></tr>
+            </tbody></table><p>Для переднего левого колеса цель снова 389. Показание 472 — до цели ещё 83 отсчёта.</p></section>
+        </div>
+      </fieldset>
+    </div>
+    <p class="source-note">Ноль — момент отправки команды. В таблице приведены последние полученные к выбранному моменту значения. Для цели и датчика использована одна шкала ЭБУ.</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="sensors-title">
+    <p class="eyebrow">Диагностика · август и сентябрь 2026</p>
+    <h2 id="sensors-title">Почему высота «прыгала» с 918 до 105</h2>
+    <div class="case-columns">
+      <article><h3>Два сообщения об одном положении</h3>
+        <p>Приложение по очереди выводило данные двух CAN-сообщений в одно поле. На заднем правом колесе одно давало около 918, другое — около 105. Проверка 1 703 пар из трёх записей показала, что у зеркально установленных датчиков сумма показаний составляла 1023 с разбросом до трёх отсчётов.</p>
+        <p>Теперь монитор сравнивает показание с пресетом в одной системе координат. Регрессионный тест подаёт оба сообщения подряд и проверяет, что высота на экране остаётся стабильной.</p>
+      </article>
+      <article><h3>Что осталось после исправления</h3>
+        <p>При ручном перемещении рычага заднего правого датчика показание оставалось в диапазоне 912–924. При отдельной проверке входа блока оно трижды упало примерно с 916 до 55 и вернулось обратно.</p>
+        <p>Так удалось разделить ошибку отображения и проблему сигнала на машине. В двух записях от 14 сентября задний правый датчик уже показывал 443. Какую деталь заменили или восстановили, в материалах проекта не указано.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="cal-title">
+    <p class="eyebrow">Калибровка · 14 сентября 2026</p>
+    <h2 id="cal-title">Три положения на каждое колесо</h2>
+    <div class="cal-grid">
+      <div>
+        <p>ЭБУ запоминает показания четырёх датчиков в высоком, среднем и низком положении кузова. На этой машине у переднего правого и заднего левого датчиков значение растёт при опускании.</p>
+        <p>Раньше приложение помечало эти два угла как ошибку. Теперь оно проверяет, попадает ли «Комфорт» между крайними значениями для каждого колеса. Обратное направление шкалы допустимо.</p>
+      </div>
+      <table class="presets">
+        <caption>Сохранённые положения кузова 14 сентября</caption>
+        <thead><tr><th scope="col">Колесо</th><th scope="col">Внедорожье</th><th scope="col">Комфорт</th><th scope="col">Спорт</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Переднее левое</th><td>649</td><td>527</td><td>397</td></tr>
+          <tr><th scope="row">Переднее правое</th><td>332</td><td>465</td><td>617</td></tr>
+          <tr><th scope="row">Заднее левое</th><td>410</td><td>514</td><td>609</td></tr>
+          <tr><th scope="row">Заднее правое</th><td>444</td><td>314</td><td>190</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="system-title">
+    <p class="eyebrow">Как устроен проект</p>
+    <h2 id="system-title">От пульта до разбора поездки</h2>
+    <dl class="architecture">
+      <div><dt>Пульт у машины</dt><dd>Нативные приложения для iOS (SwiftUI) и Android (Kotlin, Compose) общаются с блоком по Bluetooth LE. Через мост на ноутбуке телефоны также получают CAN-телеметрию для просмотра.</dd></div>
+      <div><dt>Диагностика на ноутбуке</dt><dd>Приложение на Rust и egui для macOS и Windows сводит команды BLE и обратную связь CAN на одну шкалу времени. Видны фактические высоты, цели, давления, токи катушек клапанов и ошибки ЭБУ. С USB-адаптером работает отдельный процесс. Драйверы на Rust и Python используют один протокол TCP.</dd></div>
+      <div><dt>Калибровка и СТОП</dt><dd>В ручном режиме можно двигать отдельный угол или ось и сохранить три положения кузова. СТОП прекращает ручную команду и отменяет оставшиеся шаги сценария. Автоматическую смену режима контроллер доводит до цели самостоятельно.</dd></div>
+      <div><dt>Повторная диагностика</dt><dd>Программа сохраняет исходные сообщения BLE и CAN, отправленные команды и заметки. При воспроизведении они проходят через актуальные декодеры. Так исправление можно проверить на уже записанном случае. Общие тестовые примеры сверяют трактовку BLE в Rust, Swift и Kotlin.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="wrap"><span>Ян Полонский · Портфолио</span><a href="../">Все проекты</a></footer>
+</body></html>

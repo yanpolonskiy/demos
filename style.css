@@ -5,3 +5,6 @@
 @media(max-width:700px){nav{min-height:63px}.brand{font-size:.94rem}.mon{width:28px;height:28px}.navlinks{font-size:.82rem;gap:12px}.projects,.notes,.rig,#s0:checked~.f0,#s1:checked~.f1,#s2:checked~.f2,#s3:checked~.f3{grid-template-columns:1fr}.intro{padding-bottom:1.7rem}.card-copy h2{font-size:2.35rem}.notes{gap:1.45rem;padding-top:1.7rem}.shotstage{height:355px}.diagram{min-height:235px}.switches{gap:.35rem}.switches label{padding:.32rem .75rem}.demohead{align-items:flex-start;flex-wrap:wrap}.case-intro{padding-bottom:1.4rem}.wrap:is(footer){margin-top:2rem}.scope{font-size:.69rem}.frame figcaption{min-height:155px}}
 @media(max-width:390px){.brand{gap:.34rem}.navlinks{font-size:.76rem;gap:9px}.wrap{width:calc(100% - 1.5rem)}.switches label{font-size:.84rem}}
 @media(prefers-reduced-motion:reduce){[data-phase=waiting] .meter b{animation:none}.controls button:active:enabled{transform:none}}
+
+.monitor-cover{background:#d8e2d9;display:grid;align-content:start;padding:5.5% 6% 0}
+.monitor-cover img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 5px 16px #16332533}
