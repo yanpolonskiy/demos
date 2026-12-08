@@ -8,3 +8,16 @@
 
 .monitor-cover{background:#d8e2d9;display:grid;align-content:start;padding:5.5% 6% 0}
 .monitor-cover img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 5px 16px #16332533}
+
+.github-brand{color:var(--green);min-height:44px}
+.github-brand:hover{text-decoration:underline}
+.github-brand span,.harness-link span{font-size:.9em}
+.resume-intro{padding-bottom:1.55rem}
+.harness-summary{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:clamp(1.25rem,3vw,2.4rem);background:#e8eee8;border:1px solid var(--line);border-radius:16px}
+.harness-summary h2{font-size:clamp(1.6rem,3vw,2.65rem)}
+.harness-summary p{margin:.65rem 0 0;color:var(--muted);max-width:62ch}
+.harness-link{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-weight:650;color:var(--green);flex-shrink:0}
+.supplements{margin:clamp(2rem,4vw,3rem) 0}
+.supplements>h2{font-size:clamp(1.55rem,3vw,2.35rem);margin-bottom:1.15rem;line-height:1.12}
+.supplements .card-copy h3{font-size:clamp(2rem,3.8vw,3.5rem);margin:.35rem 0 .6rem;font-weight:620}
+@media(max-width:720px){.harness-summary{align-items:flex-start;flex-direction:column;gap:.6rem}}
