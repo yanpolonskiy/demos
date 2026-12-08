@@ -12,7 +12,7 @@
 .github-brand{color:var(--green);min-height:44px}
 .github-brand:hover{text-decoration:underline}
 .github-brand span,.harness-link span{font-size:.9em}
-.resume-intro{padding-bottom:1.55rem}
+.project-intro{padding-bottom:1.55rem}
 .harness-summary{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:clamp(1.25rem,3vw,2.4rem);background:#e8eee8;border:1px solid var(--line);border-radius:16px}
 .harness-summary h2{font-size:clamp(1.6rem,3vw,2.65rem)}
 .harness-summary p{margin:.65rem 0 0;color:var(--muted);max-width:62ch}
