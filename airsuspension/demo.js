@@ -7,6 +7,7 @@ const move = document.querySelector('#move');
 let timer;
 function finish(stopped) {
   clearTimeout(timer);
+  const focusOnStop = document.activeElement === stop;
   const wasWaiting = rig.dataset.phase === 'waiting';
   rig.dataset.phase = stopped ? 'stopped' : 'done';
   state.textContent = stopped ? 'Остановлено' : 'Завершено';
@@ -15,7 +16,7 @@ function finish(stopped) {
   run.disabled = false;
   run.textContent = 'Повторить';
   stop.disabled = true;
-  if (stopped) run.focus({preventScroll:true});
+  if (focusOnStop) run.focus({preventScroll:true});
 }
 run.addEventListener('click', () => {
   clearTimeout(timer);
