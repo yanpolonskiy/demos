@@ -1,13 +1,18 @@
 // Synthetic fixture only; run with Node 22+ and Git.
 // Usage: node reproduce.mjs /absolute/path/to/verify.mjs
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 const runner = resolve(process.argv[2] ?? '');
 assert.ok(process.argv[2] && existsSync(runner), 'Supply the pinned public verification runner path.');
-const root = mkdtempSync(join(tmpdir(), 'harness-demo-'));
+const workspace = mkdtempSync(join(tmpdir(), 'harness-demo-'));
+const root = join(workspace, 'fixture'); mkdirSync(root);
+const harness = resolve(runner, '../../..', '..');
+const planner = join(harness, 'scripts/catalog.mjs');
+const receipt = join(workspace, 'scoped.json');
+const releaseReceipt = join(workspace, 'release.json');
 const write = (p, value) => writeFileSync(join(root, p), value);
 function exec(command, args) {
   const result = spawnSync(command, args, { cwd: root, encoding: 'utf8' });
@@ -61,8 +66,33 @@ console.log('Assertion passed: '+check);`);
   assert.match(blocked,/\[failed\] contract/);assert.match(blocked,/\[failed\] database/);
   write('src/api/response.json','{"id":"demo-2"}\n');write('migrations/schema.sql','CREATE TABLE demo (id TEXT, UNIQUE(id), label TEXT);\n');
   git('add','.');git('commit','-qm','Fix contract and migration');
-  const accepted=verify('Required scoped checks accepted',0,'run');
+  const accepted=verify('Required scoped checks accepted',0,'run','--receipt',receipt);
   for(const id of ['unit','contract','database'])assert.match(accepted,new RegExp('\\[passed\\] '+id));
-  const release=verify('Release still blocked: browser skipped',1,'run','--release');assert.match(release,/\[skipped\] browser/);
+  const verified=verify('Receipt matches current clean candidate',0,'verify-receipt','--receipt',receipt);
+  assert.match(verified,/Receipt matches current clean candidate/);
+  const release=verify('Release still blocked: browser skipped',1,'run','--release','--receipt',releaseReceipt);assert.match(release,/\[skipped\] browser/);
+  assert.equal(JSON.parse(readFileSync(releaseReceipt,'utf8')).status,'incomplete');
+  const rejectedReceipt=exec(process.execPath,[runner,'verify-receipt','--base',base,'--release','--receipt',releaseReceipt]);
+  assert.equal(rejectedReceipt.status,2);
+  assert.match(rejectedReceipt.stderr,/Receipt does not cover every required passing check/);
+  console.log('\n=== Incomplete release receipt rejected ===\n'+rejectedReceipt.stderr.trim()+'\nExit '+rejectedReceipt.status);
+  const manifest=JSON.parse(readFileSync(join(harness,'catalog/manifest.json'),'utf8'));
+  const validation=exec(process.execPath,[planner,'validate']);assert.equal(validation.status,0,validation.stderr);
+  const catalogSummary=JSON.parse(validation.stdout);assert.equal(catalogSummary.valid,true);assert.equal(catalogSummary.entries,manifest.entries.length);
+  console.log('\n=== Public catalog validated ===\n'+validation.stdout.trim()+'\nExit '+validation.status);
+  const profile={schemaVersion:1,catalogVersion:manifest.version,runtime:'codex',packs:['core'],skills:[]};
+  write('.agent-harness/profile.json',JSON.stringify(profile));
+  const custom='.agents/skills/agent-brief/SKILL.md';
+  mkdirSync(join(root,'.agents/skills/agent-brief'),{recursive:true});
+  write(custom,'Project-owned content; must survive catalog planning.\n');
+  const catalog=exec(process.execPath,[planner,'plan','--project',root]);
+  assert.equal(catalog.status,1,catalog.stderr);
+  const proposal=JSON.parse(catalog.stdout);
+  assert.equal(proposal.mode,'read-only');assert.equal(proposal.blocked,true);
+  assert.ok(proposal.operations.some(o=>o.path===custom&&o.action==='blocked-unmanaged-different'));
+  assert.ok(proposal.operations.some(o=>o.action==='would-create'));
+  assert.equal(readFileSync(join(root,custom),'utf8'),'Project-owned content; must survive catalog planning.\n');
+  assert.ok(!existsSync(join(root,'.agents/skills/agent-task/SKILL.md')));
+  console.log('\n=== Catalog plan protects existing unmanaged content ===\n'+JSON.stringify({catalogVersion:proposal.catalogVersion,selected:proposal.selected,blocked:proposal.blocked,conflict:proposal.operations.find(o=>o.path===custom),wouldCreate:proposal.operations.filter(o=>o.action==='would-create').length},null,2)+'\nExit '+catalog.status);
   console.log('\nDemo assertions passed. Candidate acceptance is scoped verification, not approval or a deployment.');
-} finally { rmSync(root,{recursive:true,force:true}); }
+} finally { rmSync(workspace,{recursive:true,force:true}); }
