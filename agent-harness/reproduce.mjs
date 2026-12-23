@@ -94,5 +94,52 @@ console.log('Assertion passed: '+check);`);
   assert.equal(readFileSync(join(root,custom),'utf8'),'Project-owned content; must survive catalog planning.\n');
   assert.ok(!existsSync(join(root,'.agents/skills/agent-task/SKILL.md')));
   console.log('\n=== Catalog plan protects existing unmanaged content ===\n'+JSON.stringify({catalogVersion:proposal.catalogVersion,selected:proposal.selected,blocked:proposal.blocked,conflict:proposal.operations.find(o=>o.path===custom),wouldCreate:proposal.operations.filter(o=>o.action==='would-create').length},null,2)+'\nExit '+catalog.status);
+  function apply(project, digest) {
+    return exec(process.execPath,[planner,'apply','--project',project,'--expect-plan',digest]);
+  }
+  const blockedApply=apply(root,proposal.planDigest);
+  assert.equal(blockedApply.status,1,blockedApply.stderr);
+  assert.match(blockedApply.stderr,/Blocked catalog plan/);
+  assert.equal(readFileSync(join(root,custom),'utf8'),'Project-owned content; must survive catalog planning.\n');
+  assert.ok(!existsSync(join(root,'.agent-harness/catalog-lock.json')));
+  assert.ok(!existsSync(join(root,'.agents/skills/agent-task/SKILL.md')));
+  console.log('\n=== Blocked apply preserves local ownership ===\n'+blockedApply.stderr.trim()+'\nExit '+blockedApply.status);
+
+  const receiver=join(workspace,'clean-receiver');
+  mkdirSync(join(receiver,'.agent-harness'),{recursive:true});
+  const receiverProfile=join(receiver,'.agent-harness/profile.json');
+  writeFileSync(receiverProfile,JSON.stringify(profile));
+  const cleanPlan=()=> {
+    const r=exec(process.execPath,[planner,'plan','--project',receiver]);
+    assert.equal(r.status,0,r.stderr);
+    return JSON.parse(r.stdout);
+  };
+  const first=cleanPlan();
+  assert.equal(first.blocked,false);
+  writeFileSync(receiverProfile,JSON.stringify({...profile,skills:['agent-decision']}));
+  const stale=apply(receiver,first.planDigest);
+  assert.equal(stale.status,1,stale.stderr);
+  assert.match(stale.stderr,/Stale plan/);
+  assert.ok(!existsSync(join(receiver,'.agents')));
+  assert.ok(!existsSync(join(receiver,'.agent-harness/catalog-lock.json')));
+  console.log('\n=== Stale plan rejected before skill files are written ===\n'+stale.stderr.trim()+'\nExit '+stale.status);
+  writeFileSync(receiverProfile,JSON.stringify(profile));
+  const reviewed=cleanPlan();
+  const applied=apply(receiver,reviewed.planDigest);
+  assert.equal(applied.status,0,applied.stderr);
+  const installed=JSON.parse(applied.stdout);
+  assert.equal(installed.applied,true);
+  assert.equal(installed.planDigest,reviewed.planDigest);
+  assert.equal(installed.changedFiles,reviewed.operations.filter(o=>o.action==='would-create').length);
+  assert.ok(installed.changedFiles>0);
+  assert.equal(readFileSync(join(receiver,custom),'utf8'),readFileSync(join(harness,'skills/agent-brief/SKILL.md'),'utf8'));
+  const lock=JSON.parse(readFileSync(join(receiver,'.agent-harness/catalog-lock.json'),'utf8'));
+  assert.equal(lock.files[custom],reviewed.operations.find(o=>o.path===custom).desiredBlobSha);
+  const repeated=cleanPlan();
+  assert.ok(repeated.operations.every(o=>o.action==='unchanged'));
+  assert.equal(apply(receiver,repeated.planDigest).status,0);
+  console.log('\n=== Reviewed apply writes declared files and ownership lock ===\n'+JSON.stringify(installed,null,2)+'\nExit '+applied.status+'; repeat plan unchanged');
+
   console.log('\nDemo assertions passed. Candidate acceptance is scoped verification, not approval or a deployment.');
 } finally { rmSync(workspace,{recursive:true,force:true}); }
+
