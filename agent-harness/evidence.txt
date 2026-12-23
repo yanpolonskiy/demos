@@ -1,18 +1,19 @@
 Synthetic reproducible case — actual local run
-Public Harness commit: d43190b5aa87b338873c3b97f99caea6fd67067a
+Public Harness commit: a131b5f91d1b3a768a9b67c349b9c6bb883f3b7b
 Runner blob (Git): 2e94dbd16954d2649dedaa74e2853e3eb80fc579
 Catalog CLI blob (Git): 0cb44e49bde6c725e21eca44f2ed55d3571315de
-Catalog manifest blob (Git): 428340b7628f621941667755c98a2d600c3109f6
-Exact public source file blob IDs matched the local tested checkout.
-Node: v24.24.0
-Git: git version 2.56.1
+Catalog manifest blob (Git): 3af96a65d83ee671ea112dc1d5cb2b6c7000f211
+The demo used the clean checkout identified above.
+Node: v22.16.0
+Git: git version 2.49.0
 The Node executable absolute path is replaced by <node executable>. The remaining
 output is the actual fixture transcript. Candidate commit IDs and plan digest vary
 with the disposable repository and its state. No benchmark or production claim.
 
+
 === Changed-scope plan ===
-HEAD 2339ee5304fb5d4e3698db978f2bebd50d49659c
-Verification plan; comparison merge base: 9501664579e6b283edef3537d7aef409c017ecdd
+HEAD a2e64a0a6663b891ff267d255eafe6a075d56050
+Verification plan; comparison merge base: 99fc5822cc43c7586bd1e4a9251ebbd478094354
 Changed paths: migrations/schema.sql, src/api/response.json
 Required checks:
 - unit: Baseline: execute a nonempty unit assertion.
@@ -31,8 +32,8 @@ Plan only: no checks executed; no passing verification result was produced.
 Exit 0
 
 === Rejected candidate ===
-HEAD 2339ee5304fb5d4e3698db978f2bebd50d49659c
-Verification run; comparison merge base: 9501664579e6b283edef3537d7aef409c017ecdd
+HEAD a2e64a0a6663b891ff267d255eafe6a075d56050
+Verification run; comparison merge base: 99fc5822cc43c7586bd1e4a9251ebbd478094354
 Changed paths: migrations/schema.sql, src/api/response.json
 Required checks:
 - unit: Baseline: execute a nonempty unit assertion.
@@ -55,8 +56,8 @@ Verification did not pass.
 Exit 1
 
 === Required scoped checks accepted ===
-HEAD 7bc172b576010ff1216ba196ea3944183298059f
-Verification run; comparison merge base: 9501664579e6b283edef3537d7aef409c017ecdd
+HEAD 861b6fe6fa254705e8cd02201e11094d8912b06d
+Verification run; comparison merge base: 99fc5822cc43c7586bd1e4a9251ebbd478094354
 Changed paths: migrations/schema.sql, src/api/response.json
 Required checks:
 - unit: Baseline: execute a nonempty unit assertion.
@@ -81,13 +82,13 @@ All required checks passed in this run.
 Exit 0
 
 === Receipt matches current clean candidate ===
-HEAD 7bc172b576010ff1216ba196ea3944183298059f
+HEAD 861b6fe6fa254705e8cd02201e11094d8912b06d
 Receipt matches current clean candidate and required scope. It is local evidence, not an authenticated attestation.
 Exit 0
 
 === Release still blocked: browser skipped ===
-HEAD 7bc172b576010ff1216ba196ea3944183298059f
-Verification run; comparison merge base: 9501664579e6b283edef3537d7aef409c017ecdd
+HEAD 861b6fe6fa254705e8cd02201e11094d8912b06d
+Verification run; comparison merge base: 99fc5822cc43c7586bd1e4a9251ebbd478094354
 Changed paths: migrations/schema.sql, src/api/response.json
 Required checks:
 - unit: Baseline: execute a nonempty unit assertion.
@@ -123,14 +124,14 @@ Exit 2
 === Public catalog validated ===
 {
   "valid": true,
-  "entries": 82,
-  "catalogVersion": "0.7.0-catalog.1"
+  "entries": 95,
+  "catalogVersion": "0.8.0-catalog.1"
 }
 Exit 0
 
 === Catalog plan protects existing unmanaged content ===
 {
-  "catalogVersion": "0.7.0-catalog.1",
+  "catalogVersion": "0.8.0-catalog.1",
   "selected": [
     "agent-brief",
     "agent-decision",
@@ -144,7 +145,7 @@ Exit 0
   "conflict": {
     "path": ".agents/skills/agent-brief/SKILL.md",
     "action": "blocked-unmanaged-different",
-    "desiredBlobSha": "7b190ce82a748d01a7745f30dcbef8063f9d989f",
+    "desiredBlobSha": "bc485d43b90402777578e0905a23b3364cbe2dd7",
     "actualBlobSha": "cb854ae7c5b3833e035c1757d2bdeaa88c3bb892"
   },
   "wouldCreate": 13
@@ -162,7 +163,7 @@ Exit 1
 === Reviewed apply writes declared files and ownership lock ===
 {
   "applied": true,
-  "planDigest": "82ec47736da607a22b0b4314e3bd26486e5eb749849050959149664d0d550467",
+  "planDigest": "66c0b223c0aa851802b476b14d262074f0e0493907354bc1e2b94616daa9a86b",
   "changedFiles": 14,
   "lockChanged": true,
   "runtime": "codex",
