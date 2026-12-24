@@ -1,8 +1,8 @@
 Synthetic reproducible case — actual local run
-Public Harness commit: a131b5f91d1b3a768a9b67c349b9c6bb883f3b7b
+Public Harness commit: 8c3eb74876ff0d457941a66ff0c781b9580d803b
 Runner blob (Git): 2e94dbd16954d2649dedaa74e2853e3eb80fc579
 Catalog CLI blob (Git): 0cb44e49bde6c725e21eca44f2ed55d3571315de
-Catalog manifest blob (Git): 3af96a65d83ee671ea112dc1d5cb2b6c7000f211
+Catalog manifest blob (Git): 6e09ae5d6c1023bd1fbd09a0f1ea85b66a8ecb13
 The demo used the clean checkout identified above.
 Node: v22.16.0
 Git: git version 2.49.0
@@ -12,8 +12,8 @@ with the disposable repository and its state. No benchmark or production claim.
 
 
 === Changed-scope plan ===
-HEAD a2e64a0a6663b891ff267d255eafe6a075d56050
-Verification plan; comparison merge base: 99fc5822cc43c7586bd1e4a9251ebbd478094354
+HEAD 151caf79be2a4af113f1317a90ff8f4cd2c84e9b
+Verification plan; comparison merge base: 2d77f89adcdb560a23f7937b617bd4550801dcb1
 Changed paths: migrations/schema.sql, src/api/response.json
 Required checks:
 - unit: Baseline: execute a nonempty unit assertion.
@@ -32,8 +32,8 @@ Plan only: no checks executed; no passing verification result was produced.
 Exit 0
 
 === Rejected candidate ===
-HEAD a2e64a0a6663b891ff267d255eafe6a075d56050
-Verification run; comparison merge base: 99fc5822cc43c7586bd1e4a9251ebbd478094354
+HEAD 151caf79be2a4af113f1317a90ff8f4cd2c84e9b
+Verification run; comparison merge base: 2d77f89adcdb560a23f7937b617bd4550801dcb1
 Changed paths: migrations/schema.sql, src/api/response.json
 Required checks:
 - unit: Baseline: execute a nonempty unit assertion.
@@ -56,8 +56,8 @@ Verification did not pass.
 Exit 1
 
 === Required scoped checks accepted ===
-HEAD 861b6fe6fa254705e8cd02201e11094d8912b06d
-Verification run; comparison merge base: 99fc5822cc43c7586bd1e4a9251ebbd478094354
+HEAD 17a880ae08503446a484c3518036a8eaebb012d0
+Verification run; comparison merge base: 2d77f89adcdb560a23f7937b617bd4550801dcb1
 Changed paths: migrations/schema.sql, src/api/response.json
 Required checks:
 - unit: Baseline: execute a nonempty unit assertion.
@@ -82,13 +82,13 @@ All required checks passed in this run.
 Exit 0
 
 === Receipt matches current clean candidate ===
-HEAD 861b6fe6fa254705e8cd02201e11094d8912b06d
+HEAD 17a880ae08503446a484c3518036a8eaebb012d0
 Receipt matches current clean candidate and required scope. It is local evidence, not an authenticated attestation.
 Exit 0
 
 === Release still blocked: browser skipped ===
-HEAD 861b6fe6fa254705e8cd02201e11094d8912b06d
-Verification run; comparison merge base: 99fc5822cc43c7586bd1e4a9251ebbd478094354
+HEAD 17a880ae08503446a484c3518036a8eaebb012d0
+Verification run; comparison merge base: 2d77f89adcdb560a23f7937b617bd4550801dcb1
 Changed paths: migrations/schema.sql, src/api/response.json
 Required checks:
 - unit: Baseline: execute a nonempty unit assertion.
@@ -125,13 +125,13 @@ Exit 2
 {
   "valid": true,
   "entries": 95,
-  "catalogVersion": "0.8.0-catalog.1"
+  "catalogVersion": "0.8.1-catalog.1"
 }
 Exit 0
 
 === Catalog plan protects existing unmanaged content ===
 {
-  "catalogVersion": "0.8.0-catalog.1",
+  "catalogVersion": "0.8.1-catalog.1",
   "selected": [
     "agent-brief",
     "agent-decision",
@@ -145,7 +145,7 @@ Exit 0
   "conflict": {
     "path": ".agents/skills/agent-brief/SKILL.md",
     "action": "blocked-unmanaged-different",
-    "desiredBlobSha": "bc485d43b90402777578e0905a23b3364cbe2dd7",
+    "desiredBlobSha": "382e8630e620d3f3997356f02a2223b8a2af6e98",
     "actualBlobSha": "cb854ae7c5b3833e035c1757d2bdeaa88c3bb892"
   },
   "wouldCreate": 13
@@ -163,7 +163,7 @@ Exit 1
 === Reviewed apply writes declared files and ownership lock ===
 {
   "applied": true,
-  "planDigest": "66c0b223c0aa851802b476b14d262074f0e0493907354bc1e2b94616daa9a86b",
+  "planDigest": "f4f4b9a38401b7f5ff2fd10abdfd216f6841d354bdb2ed37c68b16d7e7e85bda",
   "changedFiles": 14,
   "lockChanged": true,
   "runtime": "codex",
