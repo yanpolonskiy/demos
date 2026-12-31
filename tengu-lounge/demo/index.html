@@ -1,37 +1,65 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151313">
-  <title>Тэнгу · Попробовать за гостя, сотрудника и владельца</title>
-  <link rel="icon" href="../mark.svg" type="image/svg+xml">
-  <link rel="preload" href="room.webp" as="image">
-  <link rel="stylesheet" href="demo.css">
-  <script type="module" src="app.mjs"></script>
-</head>
-<body>
-  <header>
-    <div class="wrap top">
-      <a class="brand" href="../" aria-label="Вернуться к обзору Tengu Lounge"><img src="../mark.svg" alt="" width="40" height="40">ТЭНГУ <small>ДЕМО</small></a>
-      <nav aria-label="Выберите роль">
-        <a href="#guest"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 7 0 0 1 16 0v2"/></svg>Гость</a>
-        <a href="#staff"><svg viewBox="0 0 24 24"><path d="M2 17h20M4 17a8 8 0 0 1 16 0M12 9V5M10 5h4M5 21h14"/></svg>Сотрудник</a>
-        <a href="#owner"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-6m5 6V4m5 12V8"/></svg>Владелец</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#181518" />
+    <title>Тэнгу · Демо для кальянной</title>
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="shell.css" />
+    <script type="module" src="shell.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../" aria-label="Обзор Tengu Lounge"
+        ><img src="./mark.svg" alt="" width="32" height="32" />ТЭНГУ <small>ДЕМО</small></a
+      >
+      <nav aria-label="Роль">
+        <a href="#guest">Гость</a><a href="#staff">Сотрудник</a><a href="#owner">Владелец</a
+        ><a href="#tablet">Планшет</a>
       </nav>
-      <button id="restart"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg>Сбросить</button>
-    </div>
-  </header>
-  <main class="wrap" id="app">
-    <p>Открываем тестовый зал…</p>
-    <noscript>Для демо нужен JavaScript. <a href="../">Посмотреть обзор со снимками</a></noscript>
-  </main>
-  <div id="notice" role="status"></div>
-  <footer class="wrap"><a href="../">← К обзору</a><span>Тестовая смена · Все изменения только в этой вкладке</span></footer>
-  <dialog aria-labelledby="question">
-    <h2 id="question">Сбросить демо?</h2>
-    <p>Брони, заказы и настройки вернутся к исходному примеру.</p>
-    <form method="dialog" class="row"><button autofocus>Отмена</button><button class="primary" value="reset">Начать заново</button></form>
-  </dialog>
-</body>
+      <div>
+        <button id="guide">Как попробовать</button
+        ><button id="reset" aria-label="Сбросить демо" title="Сбросить демо">↻</button>
+      </div>
+    </header>
+    <main>
+      <noscript>Для запуска демо нужен JavaScript. <a href="../">Обзор приложения</a></noscript>
+    </main>
+    <dialog id="tips" aria-labelledby="tips-title">
+      <h2 id="tips-title">Одна смена, четыре экрана</h2>
+      <p>
+        Все данные учебные и остаются в этой вкладке. Не вводите личные данные. Сброс вернёт исходную смену.
+      </p>
+      <ol>
+        <li>
+          <a href="#guest">Гость</a> · Откройте «Брони». У Сергея уже есть бронь с предзаказом. Можно
+          создать свою.
+        </li>
+        <li><a href="#staff">Сотрудник</a> · Найдите бронь Сергея в разделе «Брони» и посадите гостей.</li>
+        <li>
+          <a href="#tablet">Планшет</a> · После посадки он переключится на этот стол. Закажите чай или
+          позовите мастера.
+        </li>
+        <li>
+          <a href="#staff">Сотрудник</a> · Подтвердите заказ в очереди, отметьте подачу и завершите визит.
+        </li>
+        <li>
+          <a href="#owner">Владелец</a> · Откройте отчёт, измените цену в меню и проверьте её за гостя.
+        </li>
+      </ol>
+      <p>
+        В демо отключены реальные платежи, сообщения, управление доступом, лицензией и загрузка файлов.
+        Часть служебных операций недоступна.
+      </p>
+      <form method="dialog"><button>Понятно</button></form>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="reset-title">
+      <h2 id="reset-title">Сбросить смену?</h2>
+      <p>Все изменения в четырёх приложениях этой вкладки будут отменены.</p>
+      <form method="dialog">
+        <button autofocus>Отмена</button><button value="reset">Начать заново</button>
+      </form>
+    </dialog>
+  </body>
 </html>

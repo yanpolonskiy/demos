@@ -1,0 +1,1 @@
+var e=function(e){return e.Password=`/password`,e.Roles=`/roles`,e.Venue=`/venue`,e.Shift=`/shift`,e.ShiftSchedule=`/shift/schedule`,e.Report=`/report`,e.Tiers=`/tiers`,e.TobaccoFlavors=`/tobacco/flavors`,e.TobaccoRecipes=`/tobacco/recipes`,e}({});export{e as t};

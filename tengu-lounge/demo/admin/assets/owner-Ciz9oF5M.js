@@ -1,0 +1,1 @@
+import{d as e,l as t}from"./src-xpqlb3VE.js";function n(n){return n?.kind===t.Staff&&n.roles.includes(e.Owner)}export{n as t};

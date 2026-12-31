@@ -1,0 +1,1 @@
+var e=[`визит`,`визита`,`визитов`],t=[`день`,`дня`,`дней`],n=function(e){return e.Weaker=`weaker`,e.Right=`right`,e.Stronger=`stronger`,e}({}),r={weaker:`Слабее, чем хотел`,right:`Как надо`,stronger:`Крепче, чем хотел`};export{e as i,n,t as r,r as t};
