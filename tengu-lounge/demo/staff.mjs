@@ -8,7 +8,10 @@ const requireValue = (value, message = 'Запись не найдена') => {
 const find = (list, value) => requireValue(list.find((item) => item.id === value));
 
 export function handle({ method, path, query = new URLSearchParams(), body = {}, state, role }) {
-  if (!/^\/(staff|tablet)\//.test(path) && !/^\/guest\/visits\/[^/]+\/(orders|table-calls)$/.test(path))
+  if (
+    !/^\/(staff|tablet)\//.test(path) &&
+    !/^\/guest\/visits\/[^/]+\/(orders|table-calls)$/.test(path)
+  )
     return;
   if (/^\/(staff|tablet)\/(menu|venue|flavor-tree)$/.test(path)) return;
   const visits = (state.visits ??= []);
@@ -104,7 +107,9 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
         'Некорректная крепость',
       );
       const recipe =
-        (menu.recipes ?? reads['/staff/recipes']?.data ?? []).find((r) => r.id === wish.recipe_id) ?? null;
+        (menu.recipes ?? reads['/staff/recipes']?.data ?? []).find(
+          (r) => r.id === wish.recipe_id,
+        ) ?? null;
       return {
         id: id(),
         order_id: orderId,
@@ -139,7 +144,9 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
   };
   const addCall = (visit, seatId) => {
     requireValue(['waiter', 'hookah_master', 'coals'].includes(body.kind), 'Некорректный вызов');
-    const existing = calls.find((c) => c.seat_id === seatId && c.kind === body.kind && !c.acknowledged_at);
+    const existing = calls.find(
+      (c) => c.seat_id === seatId && c.kind === body.kind && !c.acknowledged_at,
+    );
     if (existing) return existing;
     const call = {
       id: id(),
@@ -348,7 +355,9 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
       source.closed_by = 'merged';
       source.merged_into_visit_id = target.id;
       target.participants.push(
-        ...source.participants.filter((g) => !target.participants.some((existing) => existing.id === g.id)),
+        ...source.participants.filter(
+          (g) => !target.participants.some((existing) => existing.id === g.id),
+        ),
       );
       target.orders.push(...source.orders);
       target.hookahs.push(...source.hookahs);
@@ -404,7 +413,9 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
           reservations
             .filter(
               (r) =>
-                r.seat_id === place.id && ['accepted', 'pending'].includes(r.status) && r.starts_at > now(),
+                r.seat_id === place.id &&
+                ['accepted', 'pending'].includes(r.status) &&
+                r.starts_at > now(),
             )
             .sort((a, b) => a.starts_at.localeCompare(b.starts_at))[0] ?? null;
         return {
@@ -422,7 +433,9 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
           due:
             visit?.hookahs.flatMap((h) =>
               h.bowls.flatMap((b) =>
-                b.timers.filter((t) => t.due && ['coals', 'bowl'].includes(t.kind)).map((t) => t.kind),
+                b.timers
+                  .filter((t) => t.due && ['coals', 'bowl'].includes(t.kind))
+                  .map((t) => t.kind),
               ),
             ) ?? [],
           next_reservation: next,
@@ -497,7 +510,10 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
       requireValue(transitions[action], 'Неизвестное действие');
       requireValue(reservation.status !== 'seated', 'Гость уже посажен');
       reservation.status = transitions[action];
-      if (['rejected', 'cancelled', 'no_show'].includes(reservation.status) && reservation.preorder) {
+      if (
+        ['rejected', 'cancelled', 'no_show'].includes(reservation.status) &&
+        reservation.preorder
+      ) {
         reservation.preorder.status = 'cancelled';
         for (const h of reservation.preorder.hookahs) h.status = 'cancelled';
       }
@@ -587,7 +603,9 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
       reserved_until: null,
       next_reservation_at: null,
       calls: calls.filter((c) => c.seat_id === place.id),
-      requests: requests.filter((r) => visits.find((v) => v.id === r.visit_id)?.seat.id === place.id),
+      requests: requests.filter(
+        (r) => visits.find((v) => v.id === r.visit_id)?.seat.id === place.id,
+      ),
     };
   }
   if (path === '/tablet/calls' && method === 'POST') {
@@ -597,7 +615,6 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
   }
   if (path === '/tablet/orders' && method === 'POST') {
     const visit = openVisit(body.visit_id);
-    // Validate the request through the shared order builder without changing the visit.
     const draft = { ...visit, orders: [], hookahs: [...visit.hookahs] };
     const order = createOrder(draft, body, 'table_tablet');
     const request = {
@@ -627,11 +644,19 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
       return line;
     }
   }
-  match = path.match(/^\/staff\/hookahs\/([^/]+)(?:\/(pack|serve|finish|cancel|coals|smokers)(\/undo)?)?$/);
+  match = path.match(
+    /^\/staff\/hookahs\/([^/]+)(?:\/(pack|serve|finish|cancel|coals|smokers)(\/undo)?)?$/,
+  );
   if (match) {
     const hookah = find(allHookahs(), match[1]);
     if (method === 'GET')
-      return { ...hookah, guest_context: null, suggested_flavors: [], mix_log: [], draft_components: [] };
+      return {
+        ...hookah,
+        guest_context: null,
+        suggested_flavors: [],
+        mix_log: [],
+        draft_components: [],
+      };
     if (method === 'PATCH') {
       Object.assign(hookah, body);
       return hookah;
@@ -650,7 +675,8 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
               components: (body.components ?? hookah.wish?.recipe?.components ?? []).map((c) => ({
                 ...c,
                 flavor_name:
-                  reads['/admin/flavors']?.data.find((f) => f.id === c.flavor_id)?.name ?? c.flavor_name,
+                  reads['/admin/flavors']?.data.find((f) => f.id === c.flavor_id)?.name ??
+                  c.flavor_name,
                 brand_name:
                   reads['/admin/brands']?.data.find((b) => b.id === c.brand_id)?.name ??
                   c.brand_name ??
@@ -673,7 +699,8 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
         if (match[3]) hookah.bowls[0].coal_changes.pop();
         else hookah.bowls[0].coal_changes.push(now());
       }
-      if (match[2] === 'smokers') hookah.smokers = (body.guest_ids ?? body.smoker_ids ?? []).map(guestById);
+      if (match[2] === 'smokers')
+        hookah.smokers = (body.guest_ids ?? body.smoker_ids ?? []).map(guestById);
       return hookah;
     }
   }
@@ -691,7 +718,8 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
               : 'free',
       })),
     };
-  if (path === '/staff/booking-notices/head' && method === 'GET') return reads[path] ?? { cursor: 'demo' };
+  if (path === '/staff/booking-notices/head' && method === 'GET')
+    return reads[path] ?? { cursor: 'demo' };
   if (path === '/staff/booking-notices' && method === 'GET')
     return {
       items: [],

@@ -12,7 +12,9 @@ export function createShift(now = Date.now()) {
     const adjusted = new Date(time + offset).toISOString();
     return v.length === 10 ? adjusted.slice(0, 10) : adjusted;
   });
-  const reservations = reads['/staff/reservations'].data.map((r) => reads['/staff/reservations/' + r.id]);
+  const reservations = reads['/staff/reservations'].data.map(
+    (r) => reads['/staff/reservations/' + r.id],
+  );
   const visits = reads['/staff/floor'].seats
     .filter((s) => s.visit)
     .map((s) => reads['/staff/visits/' + s.visit.id]);
@@ -55,7 +57,8 @@ export function dispatch(req) {
     return { enabled: false, public_key: null, key_id: null };
   const result = admin(req);
   if (result !== undefined) return result;
-  const reply = path.startsWith('/guest/') && !/^\/guest\/visits\//.test(path) ? guest(req) : staff(req);
+  const reply =
+    path.startsWith('/guest/') && !/^\/guest\/visits\//.test(path) ? guest(req) : staff(req);
   if (reply !== undefined) return reply;
   if (get && Object.hasOwn(state.reads, path)) return state.reads[path];
   throw new Error('Это действие недоступно в демо');

@@ -1,6 +1,7 @@
 import seed from './seed.mjs';
 const copy = (value) => structuredClone(value);
-const photo = (value) => (typeof value === 'string' && value.startsWith('data:image/') ? value : null);
+const photo = (value) =>
+  typeof value === 'string' && value.startsWith('data:image/') ? value : null;
 const fail = (message) => {
   throw new Error(message);
 };
@@ -67,26 +68,29 @@ function sync(state) {
         ['bowl-types', 'bowl_types'],
       ]) {
         if (reads[`/admin/${key}`])
-          menu[property] = copy(rows(state, key).filter((row) => !row.hidden && row.active !== false)).map(
-            (row) => {
-              if (property === 'items') {
-                const previous = menu.items?.find((item) => item.id === row.id);
-                const recipe = reads['/admin/recipes']?.data.find((recipe) => recipe.id === row.recipe_id);
-                row.mix_flavors = recipe
-                  ? recipe.components.map((component) => component.flavor_name).filter(Boolean)
-                  : (previous?.mix_flavors ?? []);
-              }
-              if ('photo_url' in row) row.photo_url = photo(row.photo_url);
-              if ('mix_photo_url' in row) row.mix_photo_url = photo(row.mix_photo_url);
-              return row;
-            },
-          );
+          menu[property] = copy(
+            rows(state, key).filter((row) => !row.hidden && row.active !== false),
+          ).map((row) => {
+            if (property === 'items') {
+              const previous = menu.items?.find((item) => item.id === row.id);
+              const recipe = reads['/admin/recipes']?.data.find(
+                (recipe) => recipe.id === row.recipe_id,
+              );
+              row.mix_flavors = recipe
+                ? recipe.components.map((component) => component.flavor_name).filter(Boolean)
+                : (previous?.mix_flavors ?? []);
+            }
+            if ('photo_url' in row) row.photo_url = photo(row.photo_url);
+            if ('mix_photo_url' in row) row.mix_photo_url = photo(row.mix_photo_url);
+            return row;
+          });
       }
       if (menu.items && menu.categories)
         menu.items = menu.items.filter((item) =>
           menu.categories.some((category) => category.id === item.category_id),
         );
-      if (prefix === 'staff' && reads['/admin/recipes']) menu.recipes = copy(rows(state, 'recipes'));
+      if (prefix === 'staff' && reads['/admin/recipes'])
+        menu.recipes = copy(rows(state, 'recipes'));
       for (const recipe of menu.recipes ?? []) recipe.photo_url = photo(recipe.photo_url);
     }
     const venue = reads[`/${prefix}/venue`];
@@ -122,10 +126,14 @@ function sync(state) {
   if (availability && reads['/admin/venue']?.show_floor_plan_to_guests !== undefined)
     availability.show_floor_plan = reads['/admin/venue'].show_floor_plan_to_guests;
   for (const prefix of ['guest', 'staff'])
-    if (reads[`/${prefix}/halls`]) reads[`/${prefix}/halls`] = copy(reads['/admin/halls'] ?? { data: [] });
-  if (reads['/admin/staff-schedule']) reads['/staff/schedule'] = copy(reads['/admin/staff-schedule']);
-  if (reads['/admin/tobacco-stock']) reads['/staff/tobacco-stock'] = copy(reads['/admin/tobacco-stock']);
-  if (reads['/staff/tags'] && reads['/admin/tags']) reads['/staff/tags'] = copy(reads['/admin/tags']);
+    if (reads[`/${prefix}/halls`])
+      reads[`/${prefix}/halls`] = copy(reads['/admin/halls'] ?? { data: [] });
+  if (reads['/admin/staff-schedule'])
+    reads['/staff/schedule'] = copy(reads['/admin/staff-schedule']);
+  if (reads['/admin/tobacco-stock'])
+    reads['/staff/tobacco-stock'] = copy(reads['/admin/tobacco-stock']);
+  if (reads['/staff/tags'] && reads['/admin/tags'])
+    reads['/staff/tags'] = copy(reads['/admin/tags']);
 }
 const dateString = (date) => date.toISOString().slice(0, 10);
 export function venueDay(instant, settings) {
@@ -144,7 +152,11 @@ export function venueDay(instant, settings) {
     .toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' })
     .toLowerCase();
   const hours = settings.opening_hours?.[weekday];
-  if (hours?.length === 2 && hours[1] < hours[0] && Number(values.hour) < Number(hours[1].slice(0, 2)))
+  if (
+    hours?.length === 2 &&
+    hours[1] < hours[0] &&
+    Number(values.hour) < Number(hours[1].slice(0, 2))
+  )
     result = dateString(new Date(Date.parse(`${result}T00:00:00Z`) - 86400000));
   return result;
 }
@@ -179,13 +191,15 @@ function report(state, path, query) {
         (id) =>
           !all.some(
             (visit) =>
-              day(visit) < a && participants(visit).some((participant) => guestId(participant) === id),
+              day(visit) < a &&
+              participants(visit).some((participant) => guestId(participant) === id),
           ),
       ).length,
       hookahs: visits.reduce(
         (sum, visit) =>
           sum +
-          (visit.hookahs ?? []).filter((hookah) => ['served', 'finished'].includes(hookah.status)).length,
+          (visit.hookahs ?? []).filter((hookah) => ['served', 'finished'].includes(hookah.status))
+            .length,
         0,
       ),
     };
@@ -193,7 +207,13 @@ function report(state, path, query) {
   if (path.endsWith('/visits')) {
     const limit = Number(query.get('limit') ?? 50),
       offset = Number(query.get('offset') ?? 0);
-    if (!Number.isInteger(limit) || limit < 1 || limit > 100 || !Number.isInteger(offset) || offset < 0)
+    if (
+      !Number.isInteger(limit) ||
+      limit < 1 ||
+      limit > 100 ||
+      !Number.isInteger(offset) ||
+      offset < 0
+    )
       fail('Неверная страница');
     return {
       from,
@@ -230,7 +250,8 @@ function report(state, path, query) {
   const length = Math.round((Date.parse(to) - Date.parse(from)) / 86400000) + 1;
   if (length > 3660) fail('Слишком большой период');
   const previousDate = (value) => {
-    if (compare !== 'previous_year') return dateString(new Date(Date.parse(value) - length * 86400000));
+    if (compare !== 'previous_year')
+      return dateString(new Date(Date.parse(value) - length * 86400000));
     const [year, month, dayOfMonth] = value.split('-').map(Number);
     return dateString(
       new Date(
@@ -254,7 +275,8 @@ function report(state, path, query) {
       bucket_start: start,
       visits: current.visits,
       new_guests: current.new_guests,
-      previous_visits: compare === 'none' ? null : totals(previousDate(start), previousDate(finish)).visits,
+      previous_visits:
+        compare === 'none' ? null : totals(previousDate(start), previousDate(finish)).visits,
     });
     cursor = new Date(Date.parse(finish) + 86400000);
   }
@@ -268,7 +290,8 @@ function report(state, path, query) {
 export function handle({ method, path, query = new URLSearchParams(), body, state, role }) {
   const shared = ['/guest/menu', '/staff/menu', '/guest/venue', '/staff/venue'];
   if (!path.startsWith('/admin/') && !shared.includes(path)) return undefined;
-  if (path.startsWith('/admin/') && !['admin', 'owner'].includes(role)) fail('Доступ только владельцу');
+  if (path.startsWith('/admin/') && !['admin', 'owner'].includes(role))
+    fail('Доступ только владельцу');
   state.reads ??= {};
   if (shared.includes(path)) {
     sync(state);
@@ -321,7 +344,8 @@ export function handle({ method, path, query = new URLSearchParams(), body, stat
     if (
       Object.entries(body).some(
         ([key, value]) =>
-          !['flavor_tree_for_guests', 'proportions_for_guests'].includes(key) || typeof value !== 'boolean',
+          !['flavor_tree_for_guests', 'proportions_for_guests'].includes(key) ||
+          typeof value !== 'boolean',
       )
     )
       fail('Неверный переключатель');
@@ -337,7 +361,8 @@ export function handle({ method, path, query = new URLSearchParams(), body, stat
       new Set(body.seats.map((seat) => seat.id)).size !== body.seats.length
     )
       fail('Неверные места');
-    if (layout && !rows(state, 'halls').some((hall) => hall.id === body.hall_id)) fail('Зал не найден');
+    if (layout && !rows(state, 'halls').some((hall) => hall.id === body.hall_id))
+      fail('Зал не найден');
     const keys = layout ? ['x', 'y', 'w', 'h', 'rotation'] : ['sort'];
     const updates = body.seats.map((input) => {
       const seat = rows(state, 'seats').find((item) => item.id === input.id);
@@ -370,7 +395,9 @@ export function handle({ method, path, query = new URLSearchParams(), body, stat
       (body.kind !== 'count' && body.grams === 0)
     )
       fail('Неверное количество граммов');
-    const stock = state.reads['/admin/tobacco-stock']?.data.find((item) => item.product_id === movement[1]);
+    const stock = state.reads['/admin/tobacco-stock']?.data.find(
+      (item) => item.product_id === movement[1],
+    );
     if (!stock) fail('Товар не найден');
     if (body.kind !== 'count' && stock.grams === null) fail('Сначала пересчитайте остаток');
     const grams =
@@ -386,7 +413,9 @@ export function handle({ method, path, query = new URLSearchParams(), body, stat
     if (path.endsWith('activate') && !body?.key?.trim()) fail('Введите ключ');
     return copy(state.reads['/admin/license']);
   }
-  const key = collectionPaths.find((key) => path === `/admin/${key}` || path.startsWith(`/admin/${key}/`));
+  const key = collectionPaths.find(
+    (key) => path === `/admin/${key}` || path.startsWith(`/admin/${key}/`),
+  );
   if (key) {
     const list = rows(state, key),
       suffix = path.slice(`/admin/${key}`.length).split('/').filter(Boolean),
@@ -394,7 +423,9 @@ export function handle({ method, path, query = new URLSearchParams(), body, stat
     const existing = id ? list.find((item) => item.id === id) : undefined;
     if (id && !existing) fail('Запись не найдена');
     if (key === 'seats' && id) {
-      const visits = (state.visits ?? []).filter((visit) => (visit.seat?.id ?? visit.seat_id) === id);
+      const visits = (state.visits ?? []).filter(
+        (visit) => (visit.seat?.id ?? visit.seat_id) === id,
+      );
       const reservations = (state.reservations ?? []).filter(
         (reservation) => (reservation.seat?.id ?? reservation.seat_id) === id,
       );
@@ -430,7 +461,8 @@ export function handle({ method, path, query = new URLSearchParams(), body, stat
         !list.some((zone) => zone.id === body.target_zone_id && zone.id !== id)
       )
         fail('Зона не найдена');
-      for (const seat of state.seats ?? []) if (seat.zone_id === id) seat.zone_id = body.target_zone_id;
+      for (const seat of state.seats ?? [])
+        if (seat.zone_id === id) seat.zone_id = body.target_zone_id;
       list.splice(list.indexOf(existing), 1);
       sync(state);
       return null;
@@ -438,7 +470,11 @@ export function handle({ method, path, query = new URLSearchParams(), body, stat
     if (suffix[1] === 'photo' || suffix[1] === 'detail-photo' || suffix[1] === 'plan') {
       if (method !== 'DELETE') fail('Загрузка файлов недоступна в демо');
       existing[
-        suffix[1] === 'plan' ? 'plan' : suffix[1] === 'detail-photo' ? 'detail_photo_url' : 'photo_url'
+        suffix[1] === 'plan'
+          ? 'plan'
+          : suffix[1] === 'detail-photo'
+            ? 'detail_photo_url'
+            : 'photo_url'
       ] = null;
       sync(state);
       return null;
@@ -446,7 +482,10 @@ export function handle({ method, path, query = new URLSearchParams(), body, stat
     if (method === 'DELETE') {
       if (key === 'halls' && (state.seats ?? []).some((seat) => seat.hall_id === id))
         fail('В зале есть места: перенесите их в другой зал или удалите');
-      if (key === 'menu/categories' && rows(state, 'menu/items').some((item) => item.category_id === id))
+      if (
+        key === 'menu/categories' &&
+        rows(state, 'menu/items').some((item) => item.category_id === id)
+      )
         fail('В категории есть позиции');
       list.splice(list.indexOf(existing), 1);
       sync(state);
@@ -466,7 +505,9 @@ export function handle({ method, path, query = new URLSearchParams(), body, stat
       if (key === 'staff-schedule') {
         const employee =
           rows(state, 'staff').find((employee) => employee.id === body?.staff_id) ??
-          state.reads['/admin/shift-roles']?.data.find((employee) => employee.id === body?.staff_id);
+          state.reads['/admin/shift-roles']?.data.find(
+            (employee) => employee.id === body?.staff_id,
+          );
         if (!employee || employee.active === false) fail('Сотрудник не найден');
         if (
           !Number.isFinite(Date.parse(body.starts_at)) ||

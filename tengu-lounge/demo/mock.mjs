@@ -7,7 +7,6 @@ let state = initial ? JSON.parse(initial) : createShift();
 if (!initial) sessionStorage.setItem(key, JSON.stringify(state));
 if (role === 'guest') localStorage.setItem('tengu.age18', '1');
 
-// The four clients use the same local shift. Do not pass an unmatched request to the network.
 window.fetch = async (input, init) => {
   const request = new Request(input, init);
   const { pathname, searchParams: query, origin } = new URL(request.url);
@@ -35,7 +34,13 @@ window.fetch = async (input, init) => {
     if (request.signal.aborted) throw error;
     if (error.status !== 404) console.warn('Demo API', method, path, error.message);
     return Response.json(
-      { error: { code: 'validation_error', message: error.message, request_id: crypto.randomUUID() } },
+      {
+        error: {
+          code: 'validation_error',
+          message: error.message,
+          request_id: crypto.randomUUID(),
+        },
+      },
       { status: error.status ?? 422 },
     );
   }

@@ -22,7 +22,8 @@ const visitView = (visit) => ({
 });
 const active = (reservation) => ['pending', 'accepted', 'seated'].includes(reservation.status);
 const overlaps = (a, b) =>
-  Date.parse(a.starts_at) < Date.parse(b.ends_at) && Date.parse(b.starts_at) < Date.parse(a.ends_at);
+  Date.parse(a.starts_at) < Date.parse(b.ends_at) &&
+  Date.parse(b.starts_at) < Date.parse(a.ends_at);
 const fail = (message) => {
   throw new Error(message);
 };
@@ -126,7 +127,11 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
         lines: (v.orders ?? [])
           .flatMap((o) => o.lines)
           .filter((l) => l.owner_guest_id === state.guest.id && l.status !== 'cancelled')
-          .map((l) => ({ menu_item_id: l.menu_item.id, name: l.menu_item.name, quantity: l.quantity })),
+          .map((l) => ({
+            menu_item_id: l.menu_item.id,
+            name: l.menu_item.name,
+            quantity: l.quantity,
+          })),
       }));
   const busy = (seat, interval, except) =>
     reservations.some(
@@ -151,9 +156,16 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
     );
   const validateReservation = (input, previous) => {
     const seat = state.seats.find((s) => s.id === input.seat_id) ?? fail('Место не найдено');
-    if ((!previous || previous.seat_id !== input.seat_id) && (!seat.active || !seat.bookable_by_guests))
+    if (
+      (!previous || previous.seat_id !== input.seat_id) &&
+      (!seat.active || !seat.bookable_by_guests)
+    )
       fail('Место недоступно для брони');
-    if (!Number.isInteger(input.party_size) || input.party_size < 1 || input.party_size > seat.capacity)
+    if (
+      !Number.isInteger(input.party_size) ||
+      input.party_size < 1 ||
+      input.party_size > seat.capacity
+    )
       fail('Превышена вместимость места');
     if (
       !Number.isFinite(Date.parse(input.starts_at)) ||
@@ -173,7 +185,11 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
   if (path === '/guest/seats/availability' && method === 'GET') {
     const input = Object.fromEntries(query);
     const party = Number(input.party_size);
-    if (!Number.isInteger(party) || party < 1 || !(Date.parse(input.ends_at) > Date.parse(input.starts_at)))
+    if (
+      !Number.isInteger(party) ||
+      party < 1 ||
+      !(Date.parse(input.ends_at) > Date.parse(input.starts_at))
+    )
       fail('Неверный интервал или число гостей');
     const editing = editId && reservations.find((r) => r.id === editId && own(r) && active(r));
     const base = reads[path] ?? {};
@@ -198,7 +214,8 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
         data: reservations
           .filter((r) => own(r) && future(r) === (period === 'upcoming'))
           .sort(
-            (a, b) => (Date.parse(a.starts_at) - Date.parse(b.starts_at)) * (period === 'past' ? -1 : 1),
+            (a, b) =>
+              (Date.parse(a.starts_at) - Date.parse(b.starts_at)) * (period === 'past' ? -1 : 1),
           )
           .map((r) => reservationView(r)),
         meta: { next_cursor: null },
@@ -207,7 +224,10 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
     if (method === 'POST') {
       if (profile().profile_complete === false) fail('Завершите профиль');
       const seat = validateReservation(body);
-      if (reservations.filter((r) => own(r) && active(r) && Date.parse(r.ends_at) > Date.now()).length >= 3)
+      if (
+        reservations.filter((r) => own(r) && active(r) && Date.parse(r.ends_at) > Date.now())
+          .length >= 3
+      )
         fail('Уже есть три предстоящие брони');
       const reservation = {
         ...pick(body, ['seat_id', 'starts_at', 'ends_at', 'party_size']),
@@ -230,7 +250,9 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
       return reservationView(reservation);
     }
   }
-  const match = path.match(/^\/guest\/reservations\/([^/]+)(?:\/(cancel|preorder\/(hookahs|lines)))?$/);
+  const match = path.match(
+    /^\/guest\/reservations\/([^/]+)(?:\/(cancel|preorder\/(hookahs|lines)))?$/,
+  );
   if (match) {
     const r = findReservation(match[1]);
     if (method === 'GET' && !match[2]) return reservationView(r, true);
@@ -241,7 +263,9 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
       const changed = ['seat_id', 'starts_at', 'ends_at', 'party_size'].some(
         (key) => r[key] !== input[key],
       );
-      Object.assign(r, pick(input, ['seat_id', 'starts_at', 'ends_at', 'party_size', 'comment']), { seat });
+      Object.assign(r, pick(input, ['seat_id', 'starts_at', 'ends_at', 'party_size', 'comment']), {
+        seat,
+      });
       if (changed && reads['/guest/venue']?.booking_mode === 'confirm') r.status = 'pending';
       return reservationView(r);
     }
@@ -260,7 +284,8 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
       if (match[3] === 'lines') {
         if (!Number.isInteger(body.quantity) || body.quantity < 1 || body.quantity > 20)
           fail('Количество от 1 до 20');
-        const menuItem = menu.items.find((i) => i.id === body.menu_item_id) ?? fail('Позиция не найдена');
+        const menuItem =
+          menu.items.find((i) => i.id === body.menu_item_id) ?? fail('Позиция не найдена');
         item = {
           id: crypto.randomUUID(),
           menu_item: menuItem,
@@ -270,7 +295,8 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
         };
       } else {
         const tier = menu.tiers.find((t) => t.id === body.tier_id) ?? fail('Тариф не найден');
-        const bowl = menu.bowl_types.find((b) => b.id === body.bowl_type_id) ?? fail('Чаша не найдена');
+        const bowl =
+          menu.bowl_types.find((b) => b.id === body.bowl_type_id) ?? fail('Чаша не найдена');
         if (
           !Number.isInteger(body.strength) ||
           body.strength < 1 ||
@@ -290,7 +316,9 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
           fail('Укажите пожелание до 500 символов');
         if (
           body.wish_kind === 'last_time' &&
-          !history().some((v) => v.hookahs.some((h) => h.bowls.some((b) => b.id === body.source_bowl_id)))
+          !history().some((v) =>
+            v.hookahs.some((h) => h.bowls.some((b) => b.id === body.source_bowl_id)),
+          )
         )
           fail('Микс не найден');
         item = {
@@ -348,13 +376,18 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
     r.preorder.hookahs.forEach((h, i) => {
       h.number = i + 1;
     });
-    r.has_preorder = [...r.preorder.hookahs, ...r.preorder.lines].some((i) => i.status !== 'cancelled');
+    r.has_preorder = [...r.preorder.hookahs, ...r.preorder.lines].some(
+      (i) => i.status !== 'cancelled',
+    );
     return null;
   }
   if (path === '/guest/active-visit' && method === 'GET') {
     const visit = visits
       .filter(
-        (v) => !v.closed_at && myVisit(v) && (!query.get('seat_id') || v.seat.id === query.get('seat_id')),
+        (v) =>
+          !v.closed_at &&
+          myVisit(v) &&
+          (!query.get('seat_id') || v.seat.id === query.get('seat_id')),
       )
       .sort((a, b) => Date.parse(b.opened_at) - Date.parse(a.opened_at))[0];
     return visit ? visitView(visit) : null;
@@ -387,7 +420,8 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
       (body.staff_score != null &&
         (!Number.isInteger(body.staff_score) || body.staff_score < 1 || body.staff_score > 5)) ||
       body.comment?.length > 500 ||
-      (body.strength_feedback != null && !['weaker', 'right', 'stronger'].includes(body.strength_feedback))
+      (body.strength_feedback != null &&
+        !['weaker', 'right', 'stronger'].includes(body.strength_feedback))
     )
       fail('Неверная оценка');
     const entry = history().find(
@@ -418,7 +452,8 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
         r.status = 'cancelled';
         if (r.preorder) {
           r.preorder.status = 'cancelled';
-          for (const item of [...r.preorder.hookahs, ...r.preorder.lines]) item.status = 'cancelled';
+          for (const item of [...r.preorder.hookahs, ...r.preorder.lines])
+            item.status = 'cancelled';
         }
       }
       state.guestProfile = { ...profile(), name: '', profile_complete: false };
@@ -432,7 +467,10 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
     return null;
   }
   if (path === '/guest/notifications' && method === 'GET')
-    return state.guestNotifications ?? reads[path] ?? { data: [], unread: 0, meta: { next_cursor: null } };
+    return (
+      state.guestNotifications ??
+      reads[path] ?? { data: [], unread: 0, meta: { next_cursor: null } }
+    );
   if (path === '/guest/notifications/read' && method === 'POST') {
     const list = (state.guestNotifications ??= structuredClone(
       reads['/guest/notifications'] ?? { data: [], meta: { next_cursor: null } },
@@ -442,10 +480,13 @@ export function handle({ method, path, query = new URLSearchParams(), body = {},
     return null;
   }
   if (path === '/guest/notices' && method === 'GET')
-    return { data: (reads[path]?.data ?? []).filter((n) => !state.guestNoticeAcks?.includes(n.id)) };
+    return {
+      data: (reads[path]?.data ?? []).filter((n) => !state.guestNoticeAcks?.includes(n.id)),
+    };
   const ack = path.match(/^\/guest\/notices\/([^/]+)\/ack$/);
   if (ack && method === 'POST') {
-    if (!(reads['/guest/notices']?.data ?? []).some((n) => n.id === ack[1])) fail('Сообщение не найдено');
+    if (!(reads['/guest/notices']?.data ?? []).some((n) => n.id === ack[1]))
+      fail('Сообщение не найдено');
     (state.guestNoticeAcks ??= []).push(ack[1]);
     return null;
   }
