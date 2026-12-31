@@ -3,121 +3,195 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#311a24">
-  <title>Tengu Lounge</title>
-  <meta name="description" content="Одна бронь с двух сторон. Как гость выбирает стол и собирает предзаказ, а смена встречает гостей и ведёт заказ в зале Tengu Lounge.">
-  <meta property="og:title" content="Tengu Lounge · От брони до обслуживания">
-  <meta property="og:description" content="Сквозной разбор одной тестовой брони в гостевом приложении и на рабочем экране персонала.">
+  <title>Tengu Lounge — управление кальянной от брони до отчёта</title>
+  <meta name="description" content="Посмотрите, как гость выбирает стол и микс, смена ведёт зал и очередь, а владелец настраивает меню и следит за повторными визитами. Демонстрация на тестовых данных.">
+  <meta name="theme-color" content="#150f11">
+  <meta property="og:title" content="Tengu Lounge · Как работает кальянная">
+  <meta property="og:description" content="Пройдите один визит от брони до подачи. Загляните в очередь мастера и отчёты владельца.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="../mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="case.css">
+  <meta property="og:image" content="https://yanpolonskiy.github.io/demos/tengu-lounge/screens/lounge.webp">
+  <meta property="og:image:alt" content="Сакура над столиками Tengu Lounge в Калуге">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="case.css?v=2">
+  <script defer src="screens.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">К содержанию</a>
-<header><nav class="wrap"><a class="brand github-brand" href="https://github.com/yanpolonskiy">GitHub<span aria-hidden="true">↗</span></a><div class="navlinks"><a href="./" aria-current="page">Tengu Lounge</a><a href="../airsuspension/">AirSuspension</a></div></nav></header>
-<main id="content" class="tengu wrap">
-  <section class="venue" aria-labelledby="title">
-    <img class="venue-photo" src="screens/lounge.webp" width="1280" height="1920" alt="Цветущая сакура над столиками в зале Tengu Lounge в Калуге.">
-    <div class="venue-copy">
-      <p class="kicker">Пилотное заведение · Калуга</p>
-      <h1 id="title" lang="en">Tengu Lounge</h1>
-      <p class="deck">Одна бронь глазами гостя и сотрудника зала.</p>
-      <p class="hero-text">Гость выбирает стол и собирает предзаказ с телефона. Сотрудник видит заказ до прихода компании, а после посадки ведёт его с планшета в зале.</p>
-      <a class="primary" href="#journey">Посмотреть визит <span aria-hidden="true">↓</span></a>
-    </div>
-  </section>
-
-  <section id="journey" class="section journey" aria-labelledby="journey-title">
-    <p class="kicker">Тестовый стенд · 17 ноября 2026</p>
-    <h2 id="journey-title">Стол на двоих к 19:30</h2>
-    <p class="intro-text">На четырёх этапах показана одна и та же бронь. Гость выбрал время до 21:00, заказал кальян и напитки. Компания пришла раньше. Переключайте этапы, чтобы увидеть, что изменилось у каждого.</p>
-
-    <fieldset class="viewer">
-      <legend>Этап визита</legend>
-      <input class="sr" type="radio" name="stage" id="booking" checked>
-      <input class="sr" type="radio" name="stage" id="preorder">
-      <input class="sr" type="radio" name="stage" id="seating">
-      <input class="sr" type="radio" name="stage" id="visit">
-      <div class="stage-tabs"><label for="booking">Бронь</label><label for="preorder">Предзаказ</label><label for="seating">Посадка</label><label for="visit">Визит</label></div>
-      <div class="stages">
-        <div class="stage stage-booking">
-          <section aria-label="Гость" class="side guest">
-            <p class="role">Гость</p><h3>«Стол на 2»</h3>
-            <p>Гость выбирает время, число гостей и свободное место на плане. После отправки в его приложении появляется билет «Принята» с датой и интервалом.</p>
-            <figure><img src="screens/guest-booking.webp" width="390" height="237" alt="Билет гостя на 17 ноября, 19:30–21:00. Два гостя, бронь принята."></figure>
-          </section>
-          <section aria-label="Сотрудник" class="side staff">
-            <p class="role">Сотрудник</p><h3>Стол 1.5 в карточке брони</h3>
-            <p>На ту же бронь у смены есть внутренний номер стола, интервал и размер компании. Здесь действует автоприём. В режиме ручного подтверждения сотрудник может принять или отклонить заявку.</p>
-            <figure><img src="screens/staff-booking.webp" width="390" height="187" alt="Карточка сотрудника на тот же интервал. Стол 1.5, два гостя."></figure>
-          </section>
-        </div>
-        <div class="stage stage-preorder">
-          <section aria-label="Гость" class="side guest">
-            <p class="role">Гость</p><h3>Предзаказ к брони</h3>
-            <p>У тестового гостя открыты привилегии предзаказа. Он выбирает микс крепостью 6 из 10 и добавляет напитки — Rich Cola ×2 и Bon Aqua ×3.</p>
-            <figure><img src="screens/guest-preorder.webp" width="390" height="386" alt="В предзаказе микс из годжи, винограда и ванильной колы, две колы и три воды."></figure>
-          </section>
-          <section aria-label="Сотрудник" class="side staff">
-            <p class="role">Сотрудник</p><h3>«К приходу» в очереди</h3>
-            <p>До посадки мастер уже видит приближающуюся бронь. Вместе с временем «к 19:30» в строке указаны вкусы, чаша и крепость. Отсчёт ожидания за столом начнётся после посадки.</p>
-            <figure><img src="screens/staff-before.webp" width="390" height="274" alt="Очередь персонала до прихода гостя. Микс крепостью 6 из 10 отмечен к 19:30."></figure>
-          </section>
-        </div>
-        <div class="stage stage-seating">
-          <section aria-label="Гость" class="side guest">
-            <p class="role">Гость</p><h3>Бронь получила статус «Идёт»</h3>
-            <p>Гостей посадили в 19:07. В билете сохранилось исходное время 19:30, а вместо изменения и отмены появилась кнопка «Открыть визит».</p>
-            <figure><img src="screens/guest-seated.webp" width="390" height="237" alt="В билете гостя теперь статус «Идёт» и кнопка открытия визита."></figure>
-          </section>
-          <section aria-label="Сотрудник" class="side staff">
-            <p class="role">Сотрудник</p><h3>Смена отмечает «Пришли»</h3>
-            <p>Сотрудник нажал «Посадить» и подтвердил стол 1.5. Открылся визит с теми же тремя позициями заказа. В бронь записался статус «Пришли».</p>
-            <figure><img src="screens/staff-seated.webp" width="390" height="187" alt="На карточке сотрудника тот же стол и плановое время, статус «Пришли»."></figure>
-          </section>
-        </div>
-        <div class="stage stage-visit">
-          <section aria-label="Гость" class="side guest">
-            <p class="role">Гость</p><h3>За столом с 19:07</h3>
-            <p>Гость открывает текущий визит и видит исходную бронь, выбранный микс и напитки. Количества сохранились при посадке. Выбирать всё заново не пришлось.</p>
-            <figure><img src="screens/guest-visit.webp" width="390" height="565" alt="В карточке визита отмечена ранняя посадка. В заказе микс Nissan Silvia, две колы и три воды."></figure>
-          </section>
-          <section aria-label="Сотрудник" class="side staff">
-            <p class="role">Сотрудник</p><h3>У стола появился таймер</h3>
-            <p>В той же строке очереди теперь указаны стол 1.5 и «ждёт 4 мин». Кальян пока в очереди. Счётчик вкладки «Бар» показывает две позиции.</p>
-            <figure><img src="screens/staff-queue.webp" width="390" height="274" alt="У мастера стол 1.5 и время ожидания четыре минуты, у бара две позиции."></figure>
-          </section>
+<header id="top">
+  <nav class="wrap" aria-label="Демонстрация Tengu Lounge">
+    <a class="brand" href="#top"><img src="mark.svg" width="36" height="36" alt="">Tengu Lounge</a>
+    <div class="links"><a href="#journey">Бронь</a><a href="#shift">Смена</a><a href="#tablet">Планшет</a></div>
+    <a class="owner-link" href="#owner">Владельцу <span aria-hidden="true">↓</span></a>
+  </nav>
+</header>
+<main id="content">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap opening">
+      <div class="lead">
+        <p class="eyebrow">Управление кальянной</p>
+        <h1 id="title">От брони<br><em>до отчёта</em></h1>
+        <p>Гость выбирает стол и микс с телефона. Команда видит заказ в очереди. Вы следите за загрузкой зала и узнаёте, сколько гостей возвращается.</p>
+        <div class="actions">
+          <a class="primary" href="#journey">Пройти один визит <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#start">Как внедрить <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-    </fieldset>
-    <details class="entry"><summary>Как гость выбирает время и место</summary>
-      <p>В форме брони гость сначала выбирает дату, интервал и число человек. Затем видит столы на плане и их вместимость. Ниже отдельный пример выбора места до отправки заявки.</p>
-      <div class="entry-shots"><figure><img loading="lazy" src="../media/time.webp" alt="На экране времени гость задаёт интервал и число человек."><figcaption>Время и размер компании</figcaption></figure><figure><img loading="lazy" src="../media/place.webp" alt="На плане зала гость выбирает подходящий стол."><figcaption>Выбор места на плане</figcaption></figure></div>
-    </details>
-  </section>
-
-  <section class="section shift" aria-labelledby="shift-title">
-    <div class="shift-copy">
-      <p class="kicker">Рабочее место смены</p><h2 id="shift-title">Зал и очередь рядом</h2>
-      <p>На планшете сотрудник видит свободные и занятые места, ближайшие брони и очередь. На снимке стол 1.5 уже занят. Справа — тот самый микс из предзаказа с временем ожидания.</p>
-      <p>Дальше мастер может отметить, что кальян забит и подан. Для тарифов с таймером углей смена видит, когда пора их заменить. Сотрудник также может пересадить компанию или завершить визит.</p>
-      <a class="text-link" href="screens/shift.webp">Открыть снимок планшета <span aria-hidden="true">↗</span></a>
+      <figure class="scene">
+        <img class="venue" src="screens/lounge.webp" width="1280" height="1920" fetchpriority="high" alt="Зал Tengu Lounge в Калуге с цветущей сакурой между столиками.">
+        <a class="phone zoom" href="screens/booking.webp" aria-label="Увеличить экран выбора места">
+          <img src="screens/booking.webp" alt="Гость выбирает стол на двоих в интерьере зала" width="780" height="1706" fetchpriority="high">
+        </a>
+        <figcaption>Tengu Lounge · Калуга</figcaption>
+      </figure>
     </div>
-    <figure class="tablet"><a href="screens/shift.webp" aria-label="Увеличить рабочий экран смены"><img src="screens/shift.webp" width="1194" height="834" alt="Схема зала и очередь на планшете. Занятый стол 1.5 отмечен на плане, в очереди показаны состав микса и время ожидания."></a><figcaption>Тот же тестовый визит, спустя четыре минуты после посадки.</figcaption></figure>
   </section>
 
-  <section class="section project" aria-labelledby="platform-title">
-    <p class="kicker">Устройство платформы</p><h2 id="platform-title">Что связывает два приложения</h2>
-    <dl>
-      <div><dt>Доступность стола</dt><dd>Если два человека выберут один стол на пересекающееся время, сервер перепроверит интервал при сохранении. Ограничение в PostgreSQL защищает от двойной брони даже при одновременных запросах.</dd></div>
-      <div><dt>Заказ переходит с гостем</dt><dd>Сервер открывает визит, отмечает посадку и привязывает предзаказ в одной транзакции. Уже подготовленная чаша сохраняет свой статус. Другие устройства смены получают обновление без перезагрузки экрана.</dd></div>
-      <div><dt>После визита</dt><dd>Из истории гость может открыть прошлый визит и посмотреть состав микса. Если ему доступен предзаказ, «Заказать снова» переносит выбор в мастер предзаказа к будущей брони.</dd></div>
-      <div><dt>Моя роль</dt><dd>Я отвечаю за продуктовые решения и развиваю платформу вместе с техническим соавтором. Пилот — Tengu Lounge в Калуге. У гостя мобильное веб-приложение, у смены свой интерфейс, у владельца заведения — админка для залов, меню и привилегий гостей.</dd></div>
-      <div><dt>Технологии</dt><dd>Три клиента на React и TypeScript, Go API с контрактом OpenAPI и PostgreSQL. Платформа разворачивается на сервере владельца заведений.</dd></div>
-    </dl>
+  <section id="journey" class="paper block" aria-labelledby="journey-title">
+    <div class="wrap">
+      <p class="eyebrow">Гость и сотрудник</p>
+      <h2 id="journey-title">Стол на двоих к 19:30</h2>
+      <p class="intro">Гости заказали микс и напитки, а потом пришли на 23 минуты раньше. Переключайте этапы и сравнивайте экраны гостя и сотрудника. Данные тестовые.</p>
+      <fieldset class="switcher">
+        <legend class="sr">Этап визита</legend>
+        <input class="sr" type="radio" name="visit" id="booking" aria-controls="book" checked><label for="booking">Бронь</label>
+        <input class="sr" type="radio" name="visit" id="preorder" aria-controls="order"><label for="preorder">Предзаказ</label>
+        <input class="sr" type="radio" name="visit" id="seating" aria-controls="arrival"><label for="seating">Посадка</label>
+        <input class="sr" type="radio" name="visit" id="visit" aria-controls="service"><label for="visit">Визит</label>
+        <div class="panel pair" id="book">
+          <section><p class="role">Гость</p><h3>Бронь уже в телефоне</h3>
+            <p>Гость выбрал стол на двоих с 19:30 до 21:00. В этом зале заявки принимаются автоматически. В билете можно изменить время или отменить бронь.</p>
+            <a class="zoom" href="screens/guest-booking.webp"><img src="screens/guest-booking.webp" alt="Принятая бронь на двоих с 19:30 до 21:00 в телефоне гостя"></a>
+          </section>
+          <section><p class="role">Смена</p><h3>В зале зарезервирован стол 1.5</h3>
+            <p>Смена видит номер стола, время и размер компании. При сохранении система ещё раз проверяет, свободен ли стол на весь интервал.</p>
+            <a class="zoom" href="screens/staff-booking.webp"><img src="screens/staff-booking.webp" alt="Карточка брони у сотрудника с внутренним номером стола 1.5"></a>
+          </section>
+        </div>
+        <div class="panel pair" id="order">
+          <section><p class="role">Гость</p><h3>Микс и напитки к приходу</h3>
+            <p>Гостю доступен предзаказ. Он выбирает годжи, виноград и ванильную колу, указывает крепость 6 из 10 и добавляет напитки.</p>
+            <a class="zoom" href="screens/guest-preorder.webp"><img src="screens/guest-preorder.webp" alt="Предзаказ гостя с миксом, двумя колами и тремя бутылками воды"></a>
+          </section>
+          <section><p class="role">Смена</p><h3>Мастер видит, что приготовить</h3>
+            <p>В очереди появляется заказ с пометкой «К приходу». Мастеру видны вкусы, чаша, крепость и время, к которому ждут компанию.</p>
+            <a class="zoom" href="screens/staff-before.webp"><img src="screens/staff-before.webp" alt="Микс крепостью 6 из 10 в очереди мастера к 19:30"></a>
+          </section>
+        </div>
+        <div class="panel pair" id="arrival">
+          <section><p class="role">Гость</p><h3>Компания пришла в 19:07</h3>
+            <p>Стол свободен, поэтому гости садятся раньше. Билет меняет статус на «Идёт». Из него можно открыть текущий визит.</p>
+            <a class="zoom" href="screens/guest-seated.webp"><img src="screens/guest-seated.webp" alt="Кнопка «Открыть визит» на билете гостя после посадки"></a>
+          </section>
+          <section><p class="role">Смена</p><h3>Предзаказ переходит в визит</h3>
+            <p>Сотрудник нажимает «Посадить» и подтверждает стол. Бронь получает отметку «Пришли», а заказ уже привязан к визиту.</p>
+            <a class="zoom" href="screens/staff-seated.webp"><img src="screens/staff-seated.webp" alt="Статус «Пришли» у брони сотрудника за столом 1.5"></a>
+          </section>
+        </div>
+        <div class="panel pair" id="service">
+          <section><p class="role">Гость</p><h3>Весь заказ под рукой</h3>
+            <p>В визите остались микс и напитки в нужном количестве. После визита состав можно найти в истории и повторить при следующем предзаказе.</p>
+            <a class="zoom" href="screens/guest-visit.webp"><img src="screens/guest-visit.webp" alt="Визит с 19:07, кальян Nissan Silvia и напитки"></a>
+          </section>
+          <section><p class="role">Смена</p><h3>Видно, кто сколько ждёт</h3>
+            <p>Теперь у мастера вместо времени брони указаны стол 1.5 и четыре минуты ожидания. В очереди бара две позиции.</p>
+            <a class="zoom" href="screens/staff-queue.webp"><img src="screens/staff-queue.webp" alt="Очередь кальянов с таймером ожидания и вкладкой бара"></a>
+          </section>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <div class="wrap floor">
+    <section class="feature block" id="shift" aria-labelledby="shift-title">
+      <div>
+        <p class="eyebrow">Рабочее место смены</p>
+        <h2 id="shift-title">Зал и очередь рядом</h2>
+        <p>Стол 1.2 ждёт второй кальян, а за столом 1.1 пора менять угли. Обе задачи видны на одном планшете.</p>
+        <ul>
+          <li>На плане отмечены занятые столы, ближайшие брони и время за столом.</li>
+          <li>Мастер отмечает приготовление и подачу. Для тарифов с таймером приходит напоминание об углях.</li>
+          <li>У бара своя очередь. При пересадке компании заказ остаётся с гостями.</li>
+        </ul>
+      </div>
+      <a class="device zoom" href="screens/hall.webp"><img loading="lazy" src="screens/hall.webp" width="1194" height="834" alt="Зал и очередь на планшете сотрудника, два напоминания о замене углей"></a>
+    </section>
+    <section class="feature block" id="tablet" aria-labelledby="tablet-title">
+      <div>
+        <p class="eyebrow">Планшет за столом</p>
+        <h2 id="tablet-title">Ещё чай или свежие угли?</h2>
+        <p>Гость может позвать кальянщика или официанта прямо со своего места. На планшете уже указан номер стола.</p>
+        <p>После посадки компания собирает заказ из меню и передаёт его персоналу на подтверждение. Оплата проходит у бара.</p>
+        <a class="text-link zoom" href="screens/call.webp">Показать экран вызова <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="device zoom" href="screens/tablet.webp"><img loading="lazy" src="screens/tablet.webp" width="1080" height="730" alt="Меню планшета за столом 1.2, чай в заказе и кнопка передачи персоналу"></a>
+    </section>
+  </div>
+
+  <section class="paper block" id="owner" aria-labelledby="owner-title">
+    <div class="wrap">
+      <p class="eyebrow">Кабинет владельца</p>
+      <h2 id="owner-title">Что происходит в заведении</h2>
+      <p class="intro">Загляните в отчёт, затем откройте настройки зала, меню и программы лояльности. Нажмите на снимок, чтобы рассмотреть детали.</p>
+      <fieldset class="switcher">
+        <legend class="sr">Раздел админки</legend>
+        <input class="sr" type="radio" name="admin" id="metrics" aria-controls="report" checked><label for="metrics">Отчёт</label>
+        <input class="sr" type="radio" name="admin" id="seats" aria-controls="room"><label for="seats">Зал</label>
+        <input class="sr" type="radio" name="admin" id="food" aria-controls="menu"><label for="food">Меню</label>
+        <input class="sr" type="radio" name="admin" id="recipes" aria-controls="mixes"><label for="recipes">Миксы</label>
+        <input class="sr" type="radio" name="admin" id="levels" aria-controls="loyalty"><label for="levels">Лояльность</label>
+        <div class="panel desk" id="report">
+          <div><h3>Возвращаются ли гости?</h3>
+            <p>Сравните число визитов, уникальных гостей и долю вернувшихся гостей с прошлым периодом. На графике видно, на какие дни пришёлся пик.</p>
+            <p>В тестовом зале за 30 дней побывали 4 гостя. Двое из них вернулись.</p></div>
+          <a class="device zoom" href="screens/report.webp"><img loading="lazy" src="screens/report.webp" alt="Отчёт за 30 дней с динамикой визитов и сравнением с предыдущим периодом"></a>
+        </div>
+        <div class="panel desk" id="room">
+          <div><h3>Какие места можно бронировать?</h3>
+            <p>В редакторе задайте расположение, вместимость и гостевое название каждого места. Для VIP-комнаты можно добавить метку «PS 5».</p>
+            <p>Изменения попадут в форму бронирования. Иллюстрация на снимке сделана для зала Tengu Lounge.</p></div>
+          <a class="device zoom" href="screens/room.webp"><img loading="lazy" src="screens/room.webp" alt="Редактор интерьера с выбранной VIP-комнатой на 15 гостей"></a>
+        </div>
+        <div class="panel desk" id="menu">
+          <div><h3>Что сегодня в меню?</h3>
+            <p>Соберите разделы, выставьте цены и добавьте фотографии. Если позиция закончилась, её можно скрыть, сохранив карточку.</p>
+            <p>Перед публикацией проверьте, как меню выглядит для гостя.</p></div>
+          <a class="device zoom" href="screens/menu.webp"><img loading="lazy" src="screens/menu.webp" alt="Категории меню, цены, фотографии и переключатели доступности позиций"></a>
+        </div>
+        <div class="panel desk" id="mixes">
+          <div><h3>Как повторить любимый микс?</h3>
+            <p>Сохраните рецепт с названием и сочетанием вкусов. Мастеру другой смены будет проще найти нужный состав и приготовить его снова.</p>
+            <p>На снимке показаны рецепты из сезонного меню заведения.</p></div>
+          <a class="device zoom" href="screens/mixes.webp"><img loading="lazy" src="screens/mixes.webp" alt="Таблица рецептов с названиями миксов, вкусами и связью с меню"></a>
+        </div>
+        <div class="panel desk" id="loyalty">
+          <div><h3>Что получат постоянные гости?</h3>
+            <p>Выберите период учёта посещений, задайте порог для каждого уровня и привяжите к нему привилегии. Например, скидку на кальян или доступ к предзаказу.</p>
+            <p>Гость увидит свой уровень и доступные условия в профиле.</p></div>
+          <a class="device zoom" href="screens/loyalty.webp"><img loading="lazy" src="screens/loyalty.webp" alt="Настройки периода, уровней и привилегий для постоянных гостей"></a>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+  <section class="wrap block start" id="start" aria-labelledby="start-title">
+    <div>
+      <p class="eyebrow">Внедрение</p>
+      <h2 id="start-title">Как это будет<br>в вашем зале?</h2>
+      <p>Начните со схемы зала и меню. Задайте вместимость столов и время бронирования, добавьте тарифы и миксы. Проведите пробный визит с командой.</p>
+      <a class="text-link" href="https://github.com/yanpolonskiy">Профиль автора на GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="questions">
+      <details open><summary>Нужно ли гостю скачивать приложение?</summary><p>Достаточно открыть ссылку в браузере телефона. Выбрать время и место можно до входа. Для отправки брони гость подтверждает номер по СМС.</p></details>
+      <details><summary>Можно ли подтверждать брони вручную?</summary><p>Да. Вы выбираете автоматический приём или проверку заявок сотрудником. При ручном режиме смена может принять или отклонить бронь.</p></details>
+      <details><summary>Обязателен ли планшет на каждом столе?</summary><p>Нет. Сотрудник может сам принять заказ и вести визит. Планшет за столом добавляет самостоятельный выбор позиций и вызов персонала.</p></details>
+      <details><summary>Где будет работать система?</summary><p>Платформа разворачивается на сервере владельца. Вы настраиваете заведение, доступ сотрудников, тарифы, таймеры и меню через браузер.</p></details>
+    </div>
   </section>
 </main>
-<footer class="wrap"><a href="../">Все проекты</a></footer>
-</body></html>
+<footer class="wrap"><a href="../">Все проекты</a><span>Tengu Lounge · 18+</span><a href="#top">Наверх ↑</a></footer>
+<dialog aria-label="Просмотр экрана">
+  <form method="dialog"><button type="submit" autofocus>Закрыть <span aria-hidden="true">×</span></button></form>
+  <img alt="">
+  <a target="_blank" rel="noopener">Открыть в полном размере ↗</a>
+</dialog>
+</body>
+</html>
