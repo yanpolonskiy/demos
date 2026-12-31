@@ -6,5 +6,5 @@
 
 ## Демонстрации
 
-- **Tengu Lounge** — управление кальянной. Бронирование, очередь мастера, заказ с планшета и кабинет владельца на тестовых данных. [Посмотреть демо](https://yanpolonskiy.github.io/demos/tengu-lounge/)
+- **Tengu Lounge** — забронируйте стол за гостя, примите заказ за сотрудника и проверьте отчёт владельца. Тестовые данные сохраняются в текущей вкладке. [Попробовать демо](https://yanpolonskiy.github.io/demos/tengu-lounge/demo/) · [Обзор приложения](https://yanpolonskiy.github.io/demos/tengu-lounge/)
 - **AirSuspension** — смена режима кастомной пневмоподвески Volvo XC60 II. На записи с машины можно сравнить цель блока и показания четырёх датчиков. [Разобрать запись](https://yanpolonskiy.github.io/demos/airsuspension/)
